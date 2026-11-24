@@ -1,0 +1,19 @@
+
+<div class="carte">
+  <div class="icone">🔔</div>
+  <div class="contenu">
+    <h2>Zone de notifications</h2>
+    <p>Vous avez {{ messages.length }} nouvelles notifications.</p>
+
+    <!-- event binding -->
+    <button (click)="afficherNotifications()">Afficher les notifications</button>
+
+    @if (afficher) {
+      <ul>
+        @for (msg of messages; track msg) {
+          <li>{{ msg }}</li>
+        }
+      </ul>
+    }
+  </div>
+</div>

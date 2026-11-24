@@ -1,8 +1,12 @@
+.search-box {
+  max-width: 500px;
+  margin: 0 auto;
+}
 
 .card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
   border-radius: 12px;
   overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
@@ -16,14 +20,10 @@
 }
 
 .card-title {
+  font-size: 1.1rem;
   color: #212529;
 }
 
-.btn-primary {
-  background-color: #0d6efd;
-  border: none;
-}
-
-.btn-primary:hover {
-  background-color: #0b5ed7;
+.btn-success:disabled {
+  cursor: not-allowed;
 }

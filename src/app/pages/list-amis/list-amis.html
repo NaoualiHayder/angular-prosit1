@@ -1,0 +1,16 @@
+<div class="carte">
+  <div class="icone">👥</div>
+  <div class="contenu">
+    <h2>Liste des amis</h2>
+
+    <input type="text" name="nom1" value="{{ nom }}">
+    <input type="text" name="nom2" [value]="nom">
+    <input type="text" name="nom3" [(ngModel)]="nom">
+
+    <ul>
+      @for (ami of amis; track ami) {
+        <li>{{ ami }}</li>
+      }
+    </ul>
+  </div>
+</div>
