@@ -1,0 +1,38 @@
+<div class="container mt-5 mb-5">
+
+  @if (conference) {
+
+    <div class="detail-card card border-0 shadow">
+      <img [src]="conference.picture" class="detail-img card-img-top" alt="conference image">
+
+      <div class="card-body p-4">
+        <h2 class="fw-bold">{{ conference.title }}</h2>
+        <p class="text-muted">{{ conference.description }}</p>
+
+        <hr>
+
+        <p><strong>Date :</strong> {{ conference.date }}</p>
+        <p><strong>Maximum places :</strong> {{ conference.nbrMax }}</p>
+        <p><strong>Reservations :</strong> {{ conference.nbrReservation }}</p>
+
+        <p>
+          <span class="badge" [class.bg-success]="conference.nbrMax != conference.nbrReservation"
+                              [class.bg-danger]="conference.nbrMax == conference.nbrReservation">
+            {{ conference.nbrMax - conference.nbrReservation }} places available
+          </span>
+        </p>
+
+        <a routerLink="/list-conf" class="btn btn-outline-primary mt-3">Back to conferences</a>
+      </div>
+    </div>
+
+  } @else {
+
+    <div class="text-center">
+      <h3>Conference not found</h3>
+      <a routerLink="/list-conf" class="btn btn-primary mt-3">Back to conferences</a>
+    </div>
+
+  }
+
+</div>

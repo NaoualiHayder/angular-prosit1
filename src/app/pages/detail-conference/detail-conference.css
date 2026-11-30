@@ -1,0 +1,15 @@
+.detail-card {
+  max-width: 700px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.detail-img {
+  height: 300px;
+  object-fit: cover;
+}
+
+h2 {
+  color: #212529;
+}
