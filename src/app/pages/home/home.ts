@@ -7,7 +7,7 @@ import { ListConf } from '../list-conf/list-conf';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [UserProfile, ListAmis, Notifications, ListConf],
+  imports: [UserProfile, ListAmis, Notifications,ListConf],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
