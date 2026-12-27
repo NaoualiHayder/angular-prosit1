@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { UpperCasePipe } from '@angular/common';
 import { ConferenceService } from '../../services/conference-service';
+import { Conference } from '../../models/conference';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -12,18 +13,33 @@ import { RouterLink } from '@angular/router';
   styleUrl: './list-conf.css',
 })
 export class ListConf implements OnInit {
-
-  list: Conference[] = [];
+  listConferences = signal<Conference[]>([]);
   searchTitle: string = '';
-  constructor(private confService: ConferenceService) {}
+
+  constructor(private conferenceService: ConferenceService) {
+
+  }
 
   ngOnInit(): void {
-    this.list = this.confService.list;
-    console.log(this.list);
+    this.conferenceService.getAll().subscribe((data: Conference[]) => {
+      this.listConferences.set(data);
+    });
+  }
+
+  delete(id: number): void {
+    this.conferenceService.delete(id).subscribe(() => {
+      this.listConferences.update(list =>
+        list.filter(conference => conference.id !== id)
+      );
+    });
   }
 
   participate(conf: Conference): void {
-      conf.nbrReservation++;
-    
+    this.conferenceService.reserve(conf.id).subscribe((updated: Conference) => {
+      this.listConferences.update(list =>
+        list.map(conference => conference.id === updated.id ? updated : conference)
+      );
+    });
   }
 }
+

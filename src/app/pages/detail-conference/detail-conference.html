@@ -1,6 +1,6 @@
 <div class="container mt-5 mb-5">
 
-  @if (conference) {
+  @if (conference(); as conference) {
 
     <div class="detail-card card border-0 shadow">
       <img [src]="conference.picture" class="detail-img card-img-top" alt="conference image">
@@ -21,6 +21,15 @@
             {{ conference.nbrMax - conference.nbrReservation }} places available
           </span>
         </p>
+
+        <h5 class="fw-bold mt-4">Organizers</h5>
+        <ul class="list-group mb-2">
+          @for (organizer of conference.organizers; track organizer.id) {
+            <li class="list-group-item">{{ organizer.name }} ({{ organizer.university }})</li>
+          } @empty {
+            <li class="list-group-item text-muted">No organizers.</li>
+          }
+        </ul>
 
         <a routerLink="/list-conf" class="btn btn-outline-primary mt-3">Back to conferences</a>
       </div>

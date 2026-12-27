@@ -12,7 +12,7 @@
 
   <div class="row g-4">
 
-    @for (conf of list; track conf.title) {
+    @for (conf of listConferences(); track conf.id) {
       @if (conf.title.toLowerCase().includes(searchTitle.toLowerCase())) {
 
         <div class="col-md-6 col-lg-4">
@@ -39,6 +39,9 @@
                 Participate
               </button>
               <a class="btn btn-primary w-100 mt-2" [routerLink]="['/conference', conf.id]">View Details</a>
+              <button class="btn btn-outline-danger w-100 mt-2" (click)="delete(conf.id)">
+                Delete
+              </button>
             </div>
 
           </div>
@@ -49,5 +52,4 @@
 
   </div>
 </div>
-
 

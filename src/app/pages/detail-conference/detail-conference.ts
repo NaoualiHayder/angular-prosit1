@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { RouterLink } from '@angular/router';
 import { ConferenceService } from '../../services/conference-service';
+import { Conference } from '../../models/conference';
 
 @Component({
   selector: 'app-detail-conference',
@@ -11,7 +12,7 @@ import { ConferenceService } from '../../services/conference-service';
 })
 export class DetailConference implements OnInit {
 
-  conference!: Conference;
+  conference = signal<Conference | undefined>(undefined);
   //URL:id
   constructor(
     private conferenceService: ConferenceService,
@@ -21,8 +22,9 @@ export class DetailConference implements OnInit {
   ngOnInit(): void {
     console.log(this.currentActivatedRoute.snapshot.params['id']);
     //search conference by ID
-    this.conference = this.conferenceService.list.find(
-      (conference) => conference.id === +this.currentActivatedRoute.snapshot.params['id']
-    )!;
+    const id = +this.currentActivatedRoute.snapshot.params['id'];
+    this.conferenceService.getById(id).subscribe((data: Conference) => {
+      this.conference.set(data);
+    });
   }
 }

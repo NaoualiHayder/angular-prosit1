@@ -1,4 +1,6 @@
-class Conference {
+import { Organizer } from './organizers';
+
+export class Conference {
     id: number;
     title: string;
     description: string;
@@ -6,4 +8,5 @@ class Conference {
     nbrMax: number;
     nbrReservation: number;
     picture: string;
+    organizers: Organizer[];
 }

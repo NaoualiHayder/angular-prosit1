@@ -1,0 +1,74 @@
+/* Carte contenant le tableau */
+.organizers-card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Tableau */
+.organizers-table thead th {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 1rem;
+  border: none;
+}
+
+.organizers-table tbody td {
+  padding: 0.9rem 1rem;
+}
+
+.organizers-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.col-id {
+  width: 70px;
+}
+
+/* Avatar rond : initiale + photo optionnelle */
+.avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0dcaf0, #0d6efd);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Badge université */
+.university-badge {
+  font-weight: 500;
+  padding: 0.5em 0.9em;
+  border-radius: 50rem;
+}
+
+/* Bouton delete */
+.btn-outline-danger {
+  transition: transform 0.2s ease;
+}
+
+.btn-outline-danger:hover {
+  transform: translateY(-2px);
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .organizers-table thead th,
+  .organizers-table tbody td {
+    padding: 0.6rem;
+  }
+}

@@ -1,36 +1,35 @@
-import {Injectable} from '@angular/core';
-@Injectable({
-  providedIn: 'root'
-})
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Conference } from '../models/conference';
 
+@Injectable({
+  providedIn: 'root',
+})
 export class ConferenceService {
-  list = [
-      {
-        id: 1,
-        title: 'Conference Angular',
-        description: 'Web dev conference and workshop',
-        date: '2026-11-20',
-        nbrMax: 20,
-        nbrReservation: 5,
-        picture: 'https://placehold.co/600x350?text=Angular'
-      },
-      {
-        id: 2,
-        title: 'Conference AI',
-        description: 'Introduction to machine learning and its uses',
-        date: '2026-11-25',
-        nbrMax: 15,
-        nbrReservation: 15,
-        picture: 'https://placehold.co/600x350?text=AI'
-      },
-      {
-        id: 3,
-        title: 'Conference Cloud',
-        description: 'Cloud services, deployment and DevOps',
-        date: '2026-11-30',
-        nbrMax: 10,
-        nbrReservation: 4,
-        picture: 'https://placehold.co/600x350?text=Cloud'
-      }
-    ];
+  urlbackend: string = "http://localhost:8081/api/conferences";
+  constructor(private http: HttpClient) {
+
+  }
+  getAll() {
+    return this.http.get<Conference[]>(this.urlbackend);
+  }
+  delete(id: number) {
+    return this.http.delete(`${this.urlbackend}/${id}`);
+  }
+  getById(id: number) {
+    return this.http.get<Conference>(`${this.urlbackend}/${id}`);
+  }
+  addConference(conference: Conference) {
+    return this.http.post<Conference>(this.urlbackend, conference);
+  }
+  updateConference(conference: Conference) {
+    return this.http.put<Conference>(
+      `${this.urlbackend}/${conference.id}`,
+      conference
+    );
+  }
+  reserve(id: number) {
+    return this.http.post<Conference>(`${this.urlbackend}/${id}/reservations`, {});
+  }
 }
+
